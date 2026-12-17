@@ -1,0 +1,861 @@
+
+/* ตั้งค่าพื้นฐานของเว็บไซต์ */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f4f8ff;
+    color: #172b4d;
+    line-height: 1.7;
+}
+
+/* เมนูด้านบน */
+header {
+    background-color: #102a56;
+    padding: 20px 8%;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+nav h2 {
+    color: #ffffff;
+    letter-spacing: 2px;
+}
+
+nav ul {
+    display: flex;
+    list-style: none;
+    gap: 25px;
+    flex-wrap: wrap;
+}
+
+nav ul li a {
+    color: #ffffff;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+nav ul li a:hover {
+    color: #ffd43b;
+}
+
+/* ส่วนแนะนำตัว */
+#home {
+    min-height: 75vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 80px 20px;
+    background: linear-gradient(135deg, #dceaff, #ffffff);
+}
+
+#home h1 {
+    font-size: 42px;
+    color: #102a56;
+    margin-bottom: 15px;
+}
+
+#home h2 {
+    color: #2878c8;
+    margin-bottom: 15px;
+}
+
+#home p {
+    max-width: 600px;
+    margin-bottom: 25px;
+}
+
+#home a {
+    background-color: #ffd43b;
+    color: #102a56;
+    padding: 12px 25px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+/* ส่วนเนื้อหาทั่วไป */
+section:not(#home) {
+    padding: 70px 10%;
+    text-align: center;
+}
+
+section:not(#home) h2 {
+    color: #102a56;
+    font-size: 30px;
+    margin-bottom: 20px;
+}
+
+section:not(#home) p {
+    max-width: 700px;
+    margin: auto;
+}
+
+/* สลับสีพื้นหลังแต่ละส่วน */
+#education,
+#projects {
+    background-color: #e6f0ff;
+}
+
+/* ส่วนท้ายเว็บไซต์ */
+footer {
+    background-color: #102a56;
+    color: #ffffff;
+    text-align: center;
+    padding: 25px;
+}
+
+/* รองรับโทรศัพท์มือถือ */
+@media (max-width: 768px) {
+    nav {
+        flex-direction: column;
+    }
+
+    nav ul {
+        justify-content: center;
+        gap: 12px;
+    }
+
+    #home h1 {
+        font-size: 30px;
+    }
+
+    #home h2 {
+        font-size: 20px;
+    }
+
+    section:not(#home) {
+        padding: 50px 20px;
+    }
+}
+
+/* ปุ่มเปลี่ยนธีม */
+#theme-toggle {
+    background-color: #ffd43b;
+    color: #102a56;
+    border: none;
+    padding: 10px 16px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+/* ธีมมืด */
+body.dark-mode {
+    background-color: #101827;
+    color: #e8eef8;
+}
+
+body.dark-mode header,
+body.dark-mode footer {
+    background-color: #080f1d;
+}
+
+body.dark-mode #home {
+    background: linear-gradient(135deg, #172b49, #101827);
+}
+
+body.dark-mode #home h1,
+body.dark-mode section h2 {
+    color: #ffffff;
+}
+
+body.dark-mode #home h2 {
+    color: #8fc5ff;
+}
+
+body.dark-mode #education,
+body.dark-mode #projects {
+    background-color: #19263a;
+}
+
+body.dark-mode #theme-toggle {
+    background-color: #ffffff;
+    color: #102a56;
+}
+
+/* จัดหน้าแนะนำตัวให้มีข้อความและรูปอยู่ข้างกัน */
+#home {
+    flex-direction: row;
+    justify-content: space-around;
+    gap: 40px;
+    padding: 80px 10%;
+}
+
+/* ส่วนข้อความ */
+.hero-text {
+    max-width: 550px;
+    text-align: left;
+}
+
+.hero-text h1 {
+    font-size: 40px;
+    color: #102a56;
+    margin: 15px 0;
+}
+
+.hero-text h2 {
+    font-size: 22px;
+    color: #2878c8;
+    margin-bottom: 15px;
+}
+
+.hero-text p {
+    margin-bottom: 25px;
+}
+
+.welcome {
+    color: #2878c8;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+/* ส่วนรูปภาพ */
+.hero-image img {
+    width: 280px;
+    height: 340px;
+    object-fit: cover;
+    border-radius: 20px;
+    border: 5px solid #ffffff;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+}
+
+/* ปรับสีข้อความเมื่อใช้โหมดมืด */
+body.dark-mode .hero-text h1 {
+    color: #ffffff;
+}
+
+body.dark-mode .hero-text h2 {
+    color: #8fc5ff;
+}
+
+/* รองรับโทรศัพท์ */
+@media (max-width: 768px) {
+    #home {
+        flex-direction: column;
+        padding: 50px 20px;
+    }
+
+    .hero-text {
+        text-align: center;
+    }
+
+    .hero-text h1 {
+        font-size: 30px;
+    }
+
+    .hero-image img {
+        width: 220px;
+        height: 270px;
+    }
+}
+
+/* ส่วนข้อมูลส่วนตัว */
+.about-intro {
+    max-width: 750px;
+    margin: 0 auto 35px;
+    line-height: 2;
+}
+
+.about-details {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+    max-width: 900px;
+    margin: auto;
+}
+
+.detail-card {
+    background-color: #ffffff;
+    padding: 25px;
+    border-radius: 12px;
+    border-left: 5px solid #2878c8;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.06);
+    text-align: left;
+}
+
+.detail-card h3 {
+    color: #2878c8;
+    margin-bottom: 10px;
+}
+
+.detail-card p {
+    color: #172b4d;
+}
+
+body.dark-mode .detail-card {
+    background-color: #19263a;
+}
+
+body.dark-mode .detail-card p {
+    color: #e8eef8;
+}
+
+@media (max-width: 768px) {
+    .about-details {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ส่วนประวัติการศึกษา */
+.education-subtitle {
+    margin-bottom: 35px;
+}
+
+.education-container {
+    max-width: 750px;
+    margin: auto;
+    text-align: left;
+}
+
+.education-card {
+    background-color: #ffffff;
+    padding: 30px;
+    border-radius: 15px;
+    border-left: 6px solid #2878c8;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.07);
+}
+
+.education-level {
+    color: #2878c8;
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+.education-card h3 {
+    color: #102a56;
+    margin: 12px 0;
+    font-size: 23px;
+}
+
+.education-card h4 {
+    color: #2878c8;
+    margin-bottom: 12px;
+}
+
+.education-card p {
+    color: #172b4d;
+    line-height: 1.9;
+}
+
+.education-status {
+    display: inline-block;
+    margin-top: 18px;
+    padding: 6px 15px;
+    background-color: #fff3bf;
+    color: #725500;
+    border-radius: 20px;
+    font-size: 13px;
+}
+
+body.dark-mode .education-card {
+    background-color: #19263a;
+}
+
+body.dark-mode .education-card h3,
+body.dark-mode .education-card p {
+    color: #ffffff;
+}
+
+/* กล่องแสดงผลการเรียน */
+.gpa-box {
+    margin-top: 25px;
+    padding: 20px;
+    background-color: #eaf2ff;
+    border-radius: 12px;
+    text-align: center;
+}
+
+.gpa-box h3 {
+    color: #102a56;
+    font-size: 18px;
+}
+
+.gpa-number {
+    color: #2878c8;
+    font-size: 42px;
+    font-weight: bold;
+    margin: 10px 0;
+}
+
+.gpa-box p:last-child {
+    color: #172b4d;
+}
+
+body.dark-mode .gpa-box {
+    background-color: #263b5b;
+}
+
+body.dark-mode .gpa-box h3,
+body.dark-mode .gpa-box p {
+    color: #ffffff;
+}
+
+/* กิจกรรมและเกียรติบัตร */
+.activity-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    max-width: 1100px;
+    margin: 35px auto 0;
+}
+
+.activity-card {
+    background: #ffffff;
+    padding: 25px;
+    border-radius: 15px;
+    text-align: center;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.07);
+    border-bottom: 4px solid #2878c8;
+}
+
+.activity-icon {
+    font-size: 40px;
+    margin-bottom: 15px;
+}
+
+.activity-card h3 {
+    color: #102a56;
+    margin-bottom: 12px;
+    font-size: 19px;
+}
+
+.activity-card p {
+    color: #40516b;
+    line-height: 1.8;
+    margin-bottom: 15px;
+}
+
+.activity-card span {
+    display: inline-block;
+    color: #2878c8;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+body.dark-mode .activity-card {
+    background: #19263a;
+}
+
+body.dark-mode .activity-card h3,
+body.dark-mode .activity-card p {
+    color: #ffffff;
+}
+
+@media (max-width: 768px) {
+    .activity-container {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ผลงานด้าน IT */
+.project-container {
+    max-width: 900px;
+    margin: 35px auto 0;
+}
+
+.project-card {
+    background: #ffffff;
+    padding: 30px;
+    border-radius: 16px;
+    text-align: left;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.07);
+    border-top: 5px solid #2878c8;
+}
+
+.project-icon {
+    font-size: 45px;
+    margin-bottom: 15px;
+}
+
+.project-card h3 {
+    color: #102a56;
+    font-size: 24px;
+    margin-bottom: 15px;
+}
+
+.project-card p {
+    color: #40516b;
+    line-height: 1.9;
+}
+
+.project-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 20px 0;
+}
+
+.project-tags span {
+    background: #eaf2ff;
+    color: #2878c8;
+    padding: 7px 15px;
+    border-radius: 20px;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.project-card .project-status {
+    color: #2878c8;
+    font-weight: bold;
+}
+
+body.dark-mode .project-card {
+    background: #19263a;
+}
+
+body.dark-mode .project-card h3,
+body.dark-mode .project-card p {
+    color: #ffffff;
+}
+
+body.dark-mode .project-tags span {
+    background: #263b5b;
+    color: #ffffff;
+}
+
+/* ทักษะและความสนใจ */
+.skills-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    max-width: 1000px;
+    margin: 35px auto 0;
+}
+
+.skill-card {
+    background: #ffffff;
+    padding: 25px;
+    border-radius: 14px;
+    text-align: center;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.06);
+    border-bottom: 4px solid #2878c8;
+}
+
+.skill-card h3 {
+    color: #102a56;
+    margin-bottom: 12px;
+}
+
+.skill-card p {
+    color: #40516b;
+    line-height: 1.7;
+    min-height: 55px;
+}
+
+.skill-card span {
+    display: inline-block;
+    margin-top: 12px;
+    padding: 6px 14px;
+    background: #fff3bf;
+    color: #725500;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+body.dark-mode .skill-card {
+    background: #19263a;
+}
+
+body.dark-mode .skill-card h3,
+body.dark-mode .skill-card p {
+    color: #ffffff;
+}
+
+@media (max-width: 768px) {
+    .skills-container {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* จัดเมนูเว็บไซต์ */
+header {
+    width: 100%;
+    background: #102a56;
+    padding: 15px 5%;
+}
+
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+nav h2 {
+    color: #ffffff;
+    margin: 0;
+    white-space: nowrap;
+}
+
+nav ul {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    flex-wrap: wrap;
+}
+
+nav ul li {
+    margin: 0;
+}
+
+nav ul li a {
+    color: #ffffff;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+nav ul li a:hover {
+    color: #ffd43b;
+}
+
+#theme-toggle {
+    padding: 9px 14px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+/* เมนูบนมือถือ */
+@media (max-width: 768px) {
+    nav {
+        justify-content: center;
+    }
+
+    nav ul {
+        justify-content: center;
+        gap: 14px;
+    }
+}
+
+/* จัดแกลเลอรีรูปภาพและเกียรติบัตร */
+.certificate-container {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 25px;
+    max-width: 1000px;
+    margin: 35px auto;
+}
+
+.certificate-card {
+    background: #ffffff;
+    padding: 18px;
+    border-radius: 16px;
+    box-shadow: 0 5px 20px rgba(16, 42, 86, 0.10);
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.3s ease;
+}
+
+.certificate-card:hover {
+    transform: translateY(-5px);
+}
+
+.certificate-card img {
+    width: 100%;
+    height: 300px;
+    object-fit: contain;
+    background: #f1f5fb;
+    border-radius: 10px;
+    padding: 8px;
+}
+
+.certificate-card h3 {
+    color: #102a56;
+    margin: 15px 0 8px;
+}
+
+.certificate-card p {
+    color: #52627a;
+    line-height: 1.7;
+    margin-top: auto;
+    padding-top: 8px;
+}
+
+/* รองรับโหมดมืด */
+body.dark-mode .certificate-card {
+    background: #19263a;
+}
+
+body.dark-mode .certificate-card h3,
+body.dark-mode .certificate-card p {
+    color: #ffffff;
+}
+
+/* รองรับหน้าจอมือถือ */
+@media (max-width: 768px) {
+    .certificate-container {
+        grid-template-columns: 1fr;
+    }
+
+    .certificate-card img {
+        height: 280px;
+    }
+}
+
+/* ตกแต่งหัวข้อเกียรติบัตร */
+#certificates {
+    padding: 70px 8%;
+    text-align: center;
+}
+
+#certificates > h2 {
+    color: #102a56;
+    font-size: 30px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    margin-bottom: 12px;
+}
+
+#certificates > h2::after {
+    content: "";
+    display: block;
+    width: 75px;
+    height: 4px;
+    background: #ffd43b;
+    border-radius: 5px;
+    margin: 15px auto;
+}
+
+#certificates > p {
+    color: #64748b;
+    margin-bottom: 30px;
+    line-height: 1.8;
+}
+
+/* รองรับโหมดมืด */
+body.dark-mode #certificates > h2 {
+    color: #ffffff;
+}
+
+body.dark-mode #certificates > p {
+    color: #cbd5e1;
+}
+
+.project-preview {
+    width: 100%;
+    height: 240px;
+    object-fit: cover;
+    object-position: top;
+    border-radius: 12px;
+    margin-bottom: 20px;
+    border: 1px solid #dbe4f0;
+}
+
+.project-info {
+    text-align: left;
+    margin-top: 20px;
+    padding: 18px;
+    background: #f1f5fb;
+    border-radius: 12px;
+    line-height: 1.8;
+}
+
+.project-info h4 {
+    color: #102a56;
+    margin: 12px 0 8px;
+}
+
+.project-info p {
+    color: #52627a;
+}
+
+body.dark-mode .project-info {
+    background: #26364d;
+}
+
+body.dark-mode .project-info h4,
+body.dark-mode .project-info p {
+    color: #ffffff;
+}
+
+.skills-container {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px;
+    max-width: 1000px;
+    margin: 35px auto;
+}
+
+.skill-card {
+    background: #ffffff;
+    padding: 25px 18px;
+    border-radius: 15px;
+    text-align: center;
+    box-shadow: 0 5px 18px rgba(16, 42, 86, 0.08);
+    transition: transform 0.3s ease;
+}
+
+.skill-card:hover {
+    transform: translateY(-5px);
+}
+
+.skill-icon {
+    font-size: 35px;
+    margin-bottom: 12px;
+}
+
+.skill-card h3 {
+    color: #102a56;
+    margin-bottom: 10px;
+}
+
+.skill-card p {
+    color: #52627a;
+    line-height: 1.7;
+}
+
+.skill-card span {
+    display: inline-block;
+    background: #fff2b3;
+    color: #102a56;
+    padding: 5px 14px;
+    border-radius: 20px;
+    margin-top: 12px;
+    font-size: 13px;
+}
+
+body.dark-mode .skill-card {
+    background: #19263a;
+}
+
+body.dark-mode .skill-card h3,
+body.dark-mode .skill-card p {
+    color: #ffffff;
+}
+
+@media (max-width: 768px) {
+    .skills-container {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 480px) {
+    .skills-container {
+        grid-template-columns: 1fr;
+    }
+}
